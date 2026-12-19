@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-previa/
+__pycache__/
+
+# Versões antigas e arquivos locais: nunca no repositório público
+_arquivo/
+.DS_Store
+.env*
+*.jks
