@@ -45,6 +45,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 
 .faixa { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .bloco { padding-block: clamp(56px, 8vw, 96px); display: grid; gap: 32px; }
+section[id] { scroll-margin-top: 28px; } /* o título não encosta na barra fixa */
 .titulo-bloco { display: grid; gap: 10px; }
 .intro { color: var(--suave); max-width: 64ch; font-size: 1.05rem; }
 .banda { background: var(--banda); }
@@ -59,6 +60,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .topo nav { display: flex; gap: clamp(12px, 3vw, 28px); }
 .topo nav a { color: color-mix(in srgb, var(--claro) 78%, transparent); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
 .topo nav a:hover { color: #fff; }
+.menu-botao, .topo nav .menu-baixar { display: none; }
 
 /* Herói */
 .heroi-banda {
@@ -255,9 +257,22 @@ body { overflow-x: clip; }
   .leque { height: 440px; }
   .cartao-demo { grid-template-columns: minmax(0, 1fr); }
 }
+/* Celular: os links do topo viram um menu que abre pelo botão (hambúrguer) */
+@media (max-width: 640px) {
+  .menu-botao { display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -8px -6px 0; padding: 0; border: 0; border-radius: 10px; background: none; color: #fff; cursor: pointer; }
+  .menu-barras { display: grid; gap: 5px; }
+  .menu-barras span { width: 24px; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform 0.25s ease, opacity 0.2s ease; }
+  .menu-botao[aria-expanded="true"] .menu-barras span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .menu-botao[aria-expanded="true"] .menu-barras span:nth-child(2) { opacity: 0; }
+  .menu-botao[aria-expanded="true"] .menu-barras span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+  .topo nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 4px 16px 18px; background: var(--heroi-1); box-shadow: 0 24px 30px -18px rgba(0, 0, 0, 0.6); }
+  .topo nav.aberto { display: flex; }
+  .topo nav a { padding: 14px 4px; font-size: 1.05rem; color: var(--claro); border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+  .topo nav .menu-baixar { display: block; margin-top: 16px; padding: 13px 16px; border: 0; border-radius: 999px; text-align: center; font-weight: 700; background: #6ee7b7; color: #06231d; }
+  .topo nav .menu-baixar:hover { color: #06231d; }
+}
 @media (max-width: 560px) {
   .kpis, .recursos, .seguranca, .plataformas { grid-template-columns: minmax(0, 1fr); }
-  .topo nav a:nth-child(n + 2) { display: none; }
   .leque { height: 400px; }
   .tela3d { width: 150px; }
   .chip { padding: 8px 10px; }

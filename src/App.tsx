@@ -1,6 +1,7 @@
 import { Heroi3D } from "./Heroi3D";
 import { PainelExemplo } from "./PainelExemplo";
 import { Simulador } from "./Simulador";
+import { Topo } from "./Topo";
 import { LINK_GOOGLE_PLAY, PUBLICADO } from "./config";
 import {
   IcAlvo, IcBaixar, IcBalanca, IcCadeado, IcCalendario, IcCarteira, IcCartao, IcDigital, IcEscudo, IcGrafico,
@@ -52,17 +53,7 @@ const PERGUNTAS = [
 export default function App() {
   return (
     <>
-      <header className="topo">
-        <div className="faixa topo-faixa">
-          <a className="marca" href="#inicio"><span className="marca-icone" aria-hidden="true"><span /></span>Saldo Livre</a>
-          <nav aria-label="Seções">
-            <a href="#painel">Recursos</a>
-            <a href="#parcelas">Parcelas</a>
-            <a href="#seguranca">Segurança</a>
-            <a href="#perguntas">Dúvidas</a>
-          </nav>
-        </div>
-      </header>
+      <Topo />
 
       <main id="inicio">
         <section className="heroi-banda">
